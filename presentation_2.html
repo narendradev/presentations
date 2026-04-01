@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cross-Device Coding Setup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/night.css">
+  <style>
+    .reveal h1 { font-size: 1.8em; }
+    .reveal h2 { font-size: 1.3em; color: #42affa; }
+    .reveal ul { text-align: left; }
+    .reveal ul li { margin-bottom: 0.4em; }
+    .reveal .tool-card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 0.6em 1em;
+      margin: 0.4em 0;
+      text-align: left;
+    }
+    .reveal .tag {
+      display: inline-block;
+      background: #42affa;
+      color: #000;
+      border-radius: 4px;
+      padding: 0.1em 0.5em;
+      font-size: 0.55em;
+      vertical-align: middle;
+      margin-left: 0.4em;
+    }
+    .reveal .tag.free { background: #4CAF50; }
+    .reveal .tag.paid { background: #FF9800; }
+    .reveal code {
+      background: rgba(255,255,255,0.15);
+      padding: 0.1em 0.4em;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+    .reveal .step-num {
+      display: inline-block;
+      width: 1.6em;
+      height: 1.6em;
+      line-height: 1.6em;
+      text-align: center;
+      background: #42affa;
+      color: #000;
+      border-radius: 50%;
+      font-weight: bold;
+      margin-right: 0.4em;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1em;
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- Title -->
+    <section>
+      <h1>Code Anywhere</h1>
+      <p style="font-size:1.1em; color:#42affa;">Seamless Mobile &amp; Laptop Dev Setup</p>
+      <p style="font-size:0.7em; opacity:0.6; margin-top:1.5em;">Use arrow keys or swipe to navigate</p>
+    </section>
+
+    <!-- The Problem -->
+    <section>
+      <h2>The Challenge</h2>
+      <ul>
+        <li class="fragment">Start coding on laptop at home</li>
+        <li class="fragment">Need to continue on mobile (commute, travel)</li>
+        <li class="fragment">Come back to laptop — everything in sync?</li>
+        <li class="fragment">Most setups break down here</li>
+      </ul>
+    </section>
+
+    <!-- Core Principle -->
+    <section>
+      <h2>Core Principle</h2>
+      <p style="font-size:1.1em;">Keep your environment <strong>in the cloud</strong>,<br>use your devices as <em>thin clients</em></p>
+      <br>
+      <p class="fragment" style="font-size:0.85em; opacity:0.8;">
+        Your laptop and phone are just windows into<br>the same running environment.
+      </p>
+    </section>
+
+    <!-- Strategy 1: Cloud IDE -->
+    <section>
+      <h2>Strategy 1: Cloud IDE</h2>
+      <p style="font-size:0.8em; opacity:0.7; margin-bottom:0.8em;">Work entirely in the browser — nothing to install</p>
+      <div class="tool-card">
+        <strong>GitHub Codespaces</strong> <span class="tag paid">paid / free tier</span><br>
+        <span style="font-size:0.75em;">Full VS Code in browser. Spin up a codespace, open on any device instantly.</span>
+      </div>
+      <div class="tool-card">
+        <strong>Gitpod</strong> <span class="tag free">free tier</span><br>
+        <span style="font-size:0.75em;">Open any GitHub/GitLab repo in a browser-based workspace with one click.</span>
+      </div>
+      <div class="tool-card">
+        <strong>Replit</strong> <span class="tag free">free tier</span><br>
+        <span style="font-size:0.75em;">Great for quick scripts and learning. Full mobile browser support.</span>
+      </div>
+    </section>
+
+    <!-- Strategy 2: Remote Dev Server -->
+    <section>
+      <h2>Strategy 2: Remote Dev Server</h2>
+      <p style="font-size:0.8em; opacity:0.7; margin-bottom:0.8em;">Your own always-on machine in the cloud</p>
+      <div class="tool-card">
+        <strong>VS Code Remote SSH</strong><br>
+        <span style="font-size:0.75em;">SSH into a VPS/cloud VM. VS Code runs locally but executes remotely.</span>
+      </div>
+      <div class="tool-card">
+        <strong>code-server</strong> <span class="tag free">free / open source</span><br>
+        <span style="font-size:0.75em;">Self-host VS Code on a server. Access it from any browser on any device.</span>
+      </div>
+      <div class="tool-card">
+        <strong>Tailscale + SSH</strong> <span class="tag free">free tier</span><br>
+        <span style="font-size:0.75em;">Secure VPN mesh. SSH into your home laptop from your phone, anywhere.</span>
+      </div>
+    </section>
+
+    <!-- Mobile Coding Apps -->
+    <section>
+      <h2>Best Mobile Coding Apps</h2>
+      <div class="two-col">
+        <div>
+          <p style="color:#42affa; font-size:0.8em;">iOS</p>
+          <div class="tool-card" style="font-size:0.75em;">
+            <strong>Blink Shell</strong><br>SSH + Mosh client. Best-in-class terminal for iPad/iPhone.
+          </div>
+          <div class="tool-card" style="font-size:0.75em;">
+            <strong>Working Copy</strong><br>Full Git client. Edit and commit code directly on iOS.
+          </div>
+        </div>
+        <div>
+          <p style="color:#42affa; font-size:0.8em;">Android</p>
+          <div class="tool-card" style="font-size:0.75em;">
+            <strong>Termux</strong> <span class="tag free">free</span><br>Full Linux terminal. Run git, vim, python on Android.
+          </div>
+          <div class="tool-card" style="font-size:0.75em;">
+            <strong>Acode</strong> <span class="tag free">free</span><br>Lightweight code editor with syntax highlighting.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Git: The Glue -->
+    <section>
+      <h2>Git is the Glue</h2>
+      <p style="font-size:0.85em; opacity:0.8; margin-bottom:0.8em;">Regardless of your setup, always commit before switching devices</p>
+      <div class="tool-card">
+        <span class="step-num">1</span> Finish a chunk of work on laptop
+      </div>
+      <div class="tool-card">
+        <span class="step-num">2</span> <code>git add . &amp;&amp; git commit -m "wip" &amp;&amp; git push</code>
+      </div>
+      <div class="tool-card">
+        <span class="step-num">3</span> Pick up on mobile — <code>git pull</code> and continue
+      </div>
+      <div class="tool-card">
+        <span class="step-num">4</span> Push again before switching back
+      </div>
+    </section>
+
+    <!-- Recommended Setup -->
+    <section>
+      <h2>Recommended Starter Setup</h2>
+      <div class="tool-card fragment">
+        <strong>Cloud IDE (GitHub Codespaces or Gitpod)</strong><br>
+        <span style="font-size:0.75em;">Zero setup. Works in any browser on laptop or mobile.</span>
+      </div>
+      <div class="tool-card fragment">
+        <strong>GitHub for version control</strong><br>
+        <span style="font-size:0.75em;">Push often. Your code is always backed up and accessible.</span>
+      </div>
+      <div class="tool-card fragment">
+        <strong>Blink Shell / Termux for terminal access</strong><br>
+        <span style="font-size:0.75em;">SSH into Codespaces or your own server from mobile.</span>
+      </div>
+    </section>
+
+    <!-- Pro Tips -->
+    <section>
+      <h2>Pro Tips</h2>
+      <ul>
+        <li class="fragment"><strong>Commit early, commit often</strong> — treat every push as a save point</li>
+        <li class="fragment"><strong>Use a hardware keyboard</strong> on mobile for serious coding</li>
+        <li class="fragment"><strong>Dotfiles repo</strong> — keep your shell config, aliases, and editor settings in git so every environment feels like home</li>
+        <li class="fragment"><strong>Mosh over SSH</strong> — survives network switches (WiFi → cellular) without dropping your session</li>
+        <li class="fragment"><strong>tmux / screen</strong> — persistent terminal sessions that survive disconnects</li>
+      </ul>
+    </section>
+
+    <!-- Summary -->
+    <section>
+      <h2>TL;DR</h2>
+      <div style="font-size:0.9em; line-height:1.8em;">
+        <p class="fragment">Code lives in the cloud, not on a device</p>
+        <p class="fragment">Git keeps everything in sync</p>
+        <p class="fragment">Any browser = your full dev environment</p>
+        <p class="fragment">Mobile is a first-class coding device</p>
+      </div>
+      <p class="fragment" style="margin-top:1.2em; color:#42affa; font-size:1.1em;">
+        Happy coding — anywhere!
+      </p>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    transition: 'slide',
+    transitionSpeed: 'default',
+    controls: true,
+    progress: true,
+    center: true,
+    touch: true,
+  });
+</script>
+</body>
+</html>
